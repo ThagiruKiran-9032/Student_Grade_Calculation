@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade & Result Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-card">
+            <header class="card-header">
+                <div class="logo-area">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <h1>EDTECH</h1>
+                </div>
+                <p class="subtitle">Student Result Management Portal</p>
+            </header>
+            <div class="card-body">
+                <section class="form-section">
+                    <h2 class="section-title"><i class="fa-solid fa-pen-to-square"></i> Student & Marks Details</h2>
+                    <form id="resultForm" onsubmit="event.preventDefault(); calculateResult(this.studentName.value, this.rollNo.value, this.marksEnglish.value, this.marksMath.value, this.marksScience.value, this.marksSocial.value, this.marksComputer.value);" onreset="clearForm();">
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label for="studentName">Student Full Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="studentName" name="studentName" placeholder="e.g. Jane Doe" autocomplete="off" required minlength="3" pattern="^[A-Za-z\s]+$" title="Student name must be at least 3 characters long and contain only letters and spaces." oninvalid="if(this.validity.patternMismatch){ alert('Student Name must only contain letters and spaces.'); event.preventDefault(); }" onkeypress="if (event.key >= '0' && event.key <= '9') { alert('Numbers are not allowed in Student Name!'); event.preventDefault(); }">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="rollNo">Roll Number <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="rollNo" name="rollNo" placeholder="e.g. 10245" autocomplete="off" required>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="subsection-title">Subject Marks (out of 100)</h3>
+                        <div class="form-grid-subjects">
+                            <div class="input-group">
+                                <label for="marksEnglish">English <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="marksEnglish" name="marksEnglish" placeholder="0-100" min="0" max="100" required oninput="if (Number(this.value) > 100) { alert('Marks cannot exceed 100!'); this.value = ''; }">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="marksMath">Mathematics <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="marksMath" name="marksMath" placeholder="0-100" min="0" max="100" required oninput="if (Number(this.value) > 100) { alert('Marks cannot exceed 100!'); this.value = ''; }">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="marksScience">Science <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="marksScience" name="marksScience" placeholder="0-100" min="0" max="100" required oninput="if (Number(this.value) > 100) { alert('Marks cannot exceed 100!'); this.value = ''; }">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="marksSocial">Social Studies <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="marksSocial" name="marksSocial" placeholder="0-100" min="0" max="100" required oninput="if (Number(this.value) > 100) { alert('Marks cannot exceed 100!'); this.value = ''; }">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="marksComputer">Computer Science <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="marksComputer" name="marksComputer" placeholder="0-100" min="0" max="100" required oninput="if (Number(this.value) > 100) { alert('Marks cannot exceed 100!'); this.value = ''; }">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fa-solid fa-rotate-left"></i> Clear All
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-chart-simple"></i> Calculate Result
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                <section class="result-section">
+                    <div id="resultPlaceholder" class="result-placeholder">
+                        <div class="placeholder-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3>Awaiting Calculation</h3>
+                        <p>Enter the student's name, roll number, and subject marks, then click <strong>Calculate Result</strong> to generate the academic report card.</p>
+                    </div>
+                    <div id="resultDisplay" class="result-display hidden">
+                        <h2 class="section-title"><i class="fa-solid fa-chart-line"></i> Academic Report</h2>
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <span id="resResult" class="status-badge"></span>
+                        </div>
+                        <div class="result-bio">
+                            <div class="bio-row">
+                                <span class="label">Student Name:</span>
+                                <span class="val" id="resName"></span>
+                            </div>
+                            <div class="bio-row">
+                                <span class="label">Roll Number:</span>
+                                <span class="val" id="resRoll"></span>
+                            </div>
+                            <div class="bio-row">
+                                <span class="label">Total:</span>
+                                <span class="val" id="resTotal"></span>
+                            </div>
+                            <div class="bio-row">
+                                <span class="label">Average:</span>
+                                <span class="val" id="resAverage"></span>
+                            </div>
+                            <div class="bio-row">
+                                <span class="label">Grade:</span>
+                                <span class="val" id="resGrade"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
